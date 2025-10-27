@@ -1,8 +1,10 @@
-package com.example.practice_two;
+package com.example.practice_two.activities;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
@@ -15,12 +17,15 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.bumptech.glide.Glide;
+import com.example.practice_two.R;
+import com.example.practice_two.models.Pokemon;
+import com.example.practice_two.utils.FavoritesPokemons;
 
 import java.util.List;
 
 public class PokemonActivity extends AppCompatActivity {
 
-    private static final int MAX_STAT_VALUE = 150;
+    private FavoritesPokemons favoritesPokemons;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -41,22 +46,20 @@ public class PokemonActivity extends AppCompatActivity {
             TextView weightTextView = findViewById(R.id.pokemon_weight);
             ImageView spriteImageView = findViewById(R.id.pokemon_sprite);
             TextView typeTextView = findViewById(R.id.pokemon_type);
-            TextView hpLabelTextView = findViewById(R.id.pokemon_hp);
-            ProgressBar hpProgressBar = findViewById(R.id.pokemon_hp_bar);
+            ImageButton favorite = findViewById(R.id.pokemon_favorite);
+            favoritesPokemons = new FavoritesPokemons(this);
 
             String typeName = getTypeString(pokemon.getTypes());
             typeTextView.setText(String.format("Tipo: %s", typeName));
 
-            int hpStat = getStatValue(pokemon.getStats(), "hp");
-
-            if (hpProgressBar != null) {
-                hpProgressBar.setMax(MAX_STAT_VALUE);
-                hpProgressBar.setProgress(hpStat);
+            // Verifica se o pokemon já é um favorito e atualiza a imagem do botão
+            if (favoritesPokemons.isPokemonFavorite(pokemon.getName())) {
+                favorite.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                favorite.setImageResource(R.drawable.pokestar);
+            } else {
+                favorite.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                favorite.setImageResource(R.drawable.pokestar_empty);
             }
-            if (hpLabelTextView != null) {
-                hpLabelTextView.setText("HP: " + hpStat);
-            }
-
             String spriteUrl = getSpriteUrl(pokemon);
 
             if (spriteUrl != null && spriteImageView != null) {
@@ -71,6 +74,23 @@ public class PokemonActivity extends AppCompatActivity {
             heightTextView.setText("Altura: " + pokemon.getHeight() + " decímetro");
             weightTextView.setText("Peso: " + pokemon.getWeight() + " hectograma");
 
+            favorite.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    if (favoritesPokemons.isPokemonFavorite(pokemon.getName())) {
+                        favoritesPokemons.removeFavoritePokemon(pokemon.getName());
+                        favorite.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                        favorite.setImageResource(R.drawable.pokestar_empty);
+                        Toast.makeText(PokemonActivity.this, "Pokémon removido dos favoritos!", Toast.LENGTH_SHORT).show();
+                    } else {
+                        favoritesPokemons.saveFavoritePokemon(pokemon);
+                        favorite.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                        favorite.setImageResource(R.drawable.pokestar);
+                        Toast.makeText(PokemonActivity.this, "Pokémon adicionado aos favoritos!", Toast.LENGTH_SHORT).show();
+                    }
+                }
+            });
+
         } else {
             Toast.makeText(this, "Erro: Detalhes do Pokémon não encontrados.", Toast.LENGTH_LONG).show();
             finish();
@@ -78,14 +98,9 @@ public class PokemonActivity extends AppCompatActivity {
 
         Button buttonBack = findViewById(R.id.buttonBack);
 
-        if (buttonBack != null) {
-            buttonBack.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    finish();
-                }
-            });
-        }
+        buttonBack.setOnClickListener(v -> {
+            finish();
+        });
     }
 
     private String getSpriteUrl(Pokemon pokemon) {

@@ -1,4 +1,6 @@
-package com.example.practice_two;
+package com.example.practice_two.services;
+
+import com.example.practice_two.models.Pokemon;
 
 import retrofit2.Call;
 import retrofit2.http.GET;

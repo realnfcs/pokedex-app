@@ -1,65 +1,61 @@
-# practice-two
+# Pokédex App
 
-Aplicativo Android desenvolvido em **Java** que consome dados da [PokéAPI](https://pokeapi.co/) — uma API pública com informações completas sobre Pokémons.
-O projeto tem como objetivo demonstrar o uso do **Retrofit2** e **GsonConverterFactory** para realizar chamadas HTTP e processar respostas no formato **JSON**, exibindo as informações dos Pokémons em uma **RecyclerView** com navegação entre telas via **Intent**.
+## 📖 Descrição
 
----
+Este é um aplicativo Android nativo, desenvolvido em **Java**, que funciona como uma Pokédex. O app consome dados da **PokéAPI**, uma API pública e gratuita, para exibir informações detalhadas sobre Pokémons.
 
-## 📱 Demonstração
-
-O app permite:
-
-* Listar Pokémons consumindo os dados diretamente da API.
-* Visualizar informações detalhadas de cada Pokémon em uma nova tela.
-* Exibir imagens, nomes e características principais dos Pokémons.
-* Utilizar widgets variados para compor uma interface amigável e funcional.
+O objetivo principal do projeto é demonstrar a aplicação de conceitos essenciais do desenvolvimento Android, como a comunicação com APIs REST, a persistência de dados locais e a construção de interfaces de usuário ricas e responsivas.
 
 ---
 
-## 🧰 Tecnologias Utilizadas
+## ✨ Features
 
-| Componente               | Função                                                                  |
-| ------------------------ | ----------------------------------------------------------------------- |
-| **Java**                 | Linguagem principal do aplicativo                                       |
-| **Android SDK**          | Desenvolvimento nativo para Android                                     |
-| **Retrofit2**            | Consumo de API REST                                                     |
-| **GsonConverterFactory** | Conversão automática de JSON para objetos Java                          |
-| **RecyclerView**         | Exibição de lista de Pokémons                                           |
-| **Intent**               | Navegação entre telas                                                   |
-| **Widgets Android**      | Uso de TextView, Button, EditText, ImageView, ProgressBar, entre outros |
+O aplicativo oferece as seguintes funcionalidades:
 
----
-
-## 🧩 Principais Funcionalidades
-
-* 🔹 **Listagem de Pokémons:**
-  Exibe os Pokémons com imagem e nome utilizando uma `RecyclerView`.
-
-* 🔹 **Detalhes do Pokémon:**
-  Ao clicar em um item, o app abre uma nova `Activity` com detalhes (altura, peso, tipos, etc.) obtidos via **Intent**.
-
-* 🔹 **Consumo da PokéAPI:**
-  Usa o **Retrofit2** para acessar endpoints REST e o **GsonConverterFactory** para deserializar o JSON automaticamente.
-
-* 🔹 **Interface rica:**
-  O app utiliza pelo menos **5 widgets diferentes**: `TextView`, `ImageView`, `Button`, `EditText`, `ProgressBar`, etc.
+*   **Busca de Pokémons:** Pesquise Pokémons pelo nome ou número da Pokédex.
+*   **Detalhes do Pokémon:** Visualize informações completas sobre um Pokémon, incluindo:
+    *   Nome e número
+    *   Imagem (artwork oficial)
+    *   Tipos (ex: Fogo, Água, Elétrico)
+    *   Altura e peso
+*   **Favoritos:** Salve seus Pokémons preferidos para acessá-los rapidamente. Os favoritos são armazenados localmente no dispositivo usando `SharedPreferences`.
+*   **Listagem de Favoritos:** Veja todos os Pokémons que você marcou como favoritos em uma tela dedicada.
 
 ---
 
-## 🔗 API Utilizada
+## 🛠️ Tecnologias e Arquitetura
 
-* **Nome:** PokéAPI
-* **URL:** [https://pokeapi.co/](https://pokeapi.co/)
-* **Formato de resposta:** JSON
-* **Exemplo de endpoint:**
+O projeto foi construído utilizando as seguintes tecnologias e bibliotecas:
 
-  ```
-  https://pokeapi.co/api/v2/pokemon?limit=20
-  ```
+| Tecnologia | Propósito |
+| --- | --- |
+| **Java** | Linguagem de programação principal. |
+| **Android SDK** | Plataforma de desenvolvimento nativo para Android. |
+| **Retrofit** | Cliente HTTP para realizar chamadas à PokéAPI de forma declarativa e segura. |
+| **Gson** | Biblioteca para converter objetos Java em sua representação JSON e vice-versa. |
+| **SharedPreferences** | API de persistência de dados para armazenar os Pokémons favoritos de forma simples (chave-valor). |
+| **RecyclerView** | Componente para exibir a lista de Pokémons favoritos de forma otimizada. |
+| **Arquitetura** | O código é organizado com uma separação clara de responsabilidades, incluindo: |
+| | - **`services`**: Contém a interface do Retrofit para a comunicação com a API. |
+| | - **`models`**: Define as classes de dados (POJOs) que representam os Pokémons. |
+| | - **`utils`**: Inclui classes utilitárias, como o gerenciador de favoritos (`FavoritesPokemons`). |
+| | - **`activities`**: Controlam a lógica da interface do usuário e a interação com o usuário. |
 
 ---
 
-## 📝 Licença
+## 🌐 API Utilizada
 
-Este projeto é de uso livre para fins de aprendizado e demonstração.
-Sinta-se à vontade para clonar, modificar e aprimorar.
+O aplicativo se conecta à **PokéAPI** para obter todas as informações sobre os Pokémons.
+
+*   **URL Base:** `https://pokeapi.co/api/v2/`
+*   **Endpoint utilizado:** `pokemon/{idOrName}` para buscar um Pokémon específico.
+
+---
+
+## 🚀 Como Executar
+
+1.  Clone este repositório.
+2.  Abra o projeto no Android Studio.
+3.  Execute o aplicativo em um emulador ou dispositivo Android físico.
+
+Ao iniciar, você poderá buscar por um Pokémon e ver seus detalhes. Na tela de detalhes, um botão permitirá que você adicione ou remova o Pokémon da sua lista de favoritos.

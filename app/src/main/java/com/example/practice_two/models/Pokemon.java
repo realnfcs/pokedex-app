@@ -1,4 +1,4 @@
-package com.example.practice_two;
+package com.example.practice_two.models;
 
 import com.google.gson.annotations.SerializedName;
 
@@ -58,9 +58,15 @@ public class Pokemon implements Serializable {
     }
 
     public static class Sprites implements Serializable {
+        @SerializedName("front_default")
+        private String frontDefault;
         private OtherSprites other;
         public OtherSprites getOther() {
             return other;
+        }
+
+        public String getFrontDefault() {
+            return frontDefault;
         }
     }
 
